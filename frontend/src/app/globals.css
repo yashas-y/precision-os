@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-bg text-ink antialiased;
+}
+
+::selection {
+  background: rgba(57, 135, 229, 0.35);
+}
+
+/* Slim, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2e38 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a2e38;
+  border-radius: 4px;
+}
+
+/* Markdown-ish rendering inside chat bubbles and insights */
+.prose-clinical :is(h1, h2, h3) {
+  @apply mt-3 mb-1 text-sm font-semibold text-ink;
+}
+.prose-clinical p {
+  @apply my-2 leading-relaxed;
+}
+.prose-clinical ul,
+.prose-clinical ol {
+  @apply my-2 space-y-1.5 pl-4;
+}
+.prose-clinical li {
+  @apply list-disc leading-relaxed marker:text-ink-muted;
+}
+.prose-clinical ol li {
+  @apply list-decimal;
+}
+.prose-clinical strong {
+  @apply font-semibold text-ink;
+}
+.prose-clinical em {
+  @apply text-ink-muted not-italic text-[13px];
+}

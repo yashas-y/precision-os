@@ -32,13 +32,28 @@ to explore Sarah Chen's workspace: declining ferritin, an HbA1c creeping into th
 prediabetes range, a medication interaction, trial matches, and a full timeline.
 
 Everything runs offline by default (SQLite, local vector store, deterministic
-mock LLM). To enable conversational synthesis, add to `backend/.env`:
+mock LLM). To enable conversational synthesis, pick **any one** of these in
+`backend/.env`:
 
-```
-ANTHROPIC_API_KEY=sk-ant-...   # preferred — Claude writes the prose
+```bash
+# Option A — 100% free & private: local LLM via Ollama (ollama.com)
+#   after: ollama pull llama3.1:8b
+OPENAI_BASE_URL=http://localhost:11434/v1
+OPENAI_MODEL=llama3.1:8b
+
+# Option B — free hosted tier: Groq (console.groq.com)
+OPENAI_API_KEY=gsk_...
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_MODEL=llama-3.3-70b-versatile
+
+# Option C — best quality: Claude
+ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-Or `docker compose up` for the full Postgres-backed stack.
+Because agents compute all medical facts deterministically, the choice of LLM
+only affects prose quality — claims and citations are identical on every
+provider, including mock mode. Or `docker compose up` for the full
+Postgres-backed stack.
 
 ## What's inside
 

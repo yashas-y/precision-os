@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     anthropic_model: str = "claude-sonnet-5"
     openai_model: str = "gpt-4o"
+    # Any OpenAI-compatible endpoint: Ollama (http://localhost:11434/v1),
+    # Groq, OpenRouter, Gemini's compat endpoint, etc. Enables free/local LLMs.
+    openai_base_url: str = ""
 
     storage_dir: str = "./storage"
     vector_dir: str = "./vectorstore"

@@ -50,12 +50,15 @@ class AnthropicProvider(LLMProvider):
 
 
 class OpenAIProvider(LLMProvider):
-    name = "openai"
+    """Works with OpenAI itself or ANY OpenAI-compatible endpoint —
+    Ollama (free, local), Groq, OpenRouter, Gemini's compat API, vLLM."""
 
-    def __init__(self, api_key: str, model: str) -> None:
+    name = "openai-compatible"
+
+    def __init__(self, api_key: str, model: str, base_url: str | None = None) -> None:
         from openai import AsyncOpenAI
 
-        self._client = AsyncOpenAI(api_key=api_key)
+        self._client = AsyncOpenAI(api_key=api_key or "not-needed", base_url=base_url or None)
         self._model = model
 
     async def complete(self, system: str, prompt: str, max_tokens: int = 1200) -> str:
@@ -93,8 +96,10 @@ def get_llm() -> LLMProvider:
     if settings.anthropic_api_key:
         logger.info("LLM provider: Anthropic (%s)", settings.anthropic_model)
         return AnthropicProvider(settings.anthropic_api_key, settings.anthropic_model)
-    if settings.openai_api_key:
-        logger.info("LLM provider: OpenAI (%s)", settings.openai_model)
-        return OpenAIProvider(settings.openai_api_key, settings.openai_model)
-    logger.warning("No AI API key configured — using deterministic mock provider")
+    if settings.openai_api_key or settings.openai_base_url:
+        logger.info("LLM provider: OpenAI-compatible (%s @ %s)",
+                    settings.openai_model, settings.openai_base_url or "api.openai.com")
+        return OpenAIProvider(settings.openai_api_key, settings.openai_model,
+                              settings.openai_base_url)
+    logger.warning("No AI provider configured — using deterministic mock provider")
     return MockProvider()
